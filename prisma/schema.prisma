@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// To connect to your PostgreSQL database, you need to set the DATABASE_URL in the .env file.
+// e.g. DATABASE_URL="postgresql://user:password@host:port/database?schema=public"
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum ProjectType {
+  CERRADO
+  BOLSA_DE_HORAS
+}
+
+enum ProjectStatus {
+  GREEN
+  AMBER
+  RED
+}
+
+enum AccountManager {
+  ANA_GARCIA
+  CARLOS_RODRIGUEZ
+  SOFIA_MARTINEZ
+  DAVID_LOPEZ
+}
+
+model Project {
+  id                  String         @id @default(cuid())
+  name                String
+  projectCode         String         @unique
+  projectType         ProjectType
+  startDate           DateTime
+  technicalHours      Int
+  consumedTechHours   Int
+  pmHours             Int
+  consumedPmHours     Int
+  endDate             DateTime?
+  warrantyMonths      Int
+  status              ProjectStatus
+  nextBillingDate     DateTime?
+  accountManager      AccountManager
+
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+}
